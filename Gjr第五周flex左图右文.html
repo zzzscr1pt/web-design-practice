@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>1125 郭金瑞 Flex左图右文</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .box {
+            width: 100%;
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .box > a {
+            width: 240px;
+            flex-shrink: 0;
+        }
+
+        .box img {
+            width: 100%;
+            height: 140px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .txt {
+            flex: 1;
+            margin-left: 20px;
+            position: relative;
+            min-height: 140px;
+        }
+
+        .txt h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: #333;
+        }
+
+        .author {
+            position: absolute;
+            left: 0;
+            bottom: 10px;
+            color: #777;
+        }
+
+        .time {
+            position: absolute;
+            right: 0;
+            bottom: 10px;
+            color: #777;
+        }
+
+        @media screen and (max-width: 600px) {
+            .box > a {
+                width: 150px;
+            }
+
+            .box img {
+                height: 100px;
+            }
+
+            .txt {
+                min-height: 100px;
+                margin-left: 12px;
+            }
+
+            .txt h2 {
+                font-size: 20px;
+            }
+
+            .author,
+            .time {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <a href="#">
+            <img src="./img/1.jpg" alt="">
+        </a>
+
+        <div class="txt">
+            <h2>郭金瑞的标题</h2>
+            <span class="author">作者：郭金瑞</span>
+            <span class="time">时间：2026-09-28</span>
+        </div>
+    </div>
+
+    <div class="box">
+        <a href="#">
+            <img src="./img/2.jpg" alt="">
+        </a>
+
+        <div class="txt">
+            <h2>郭金瑞的标题</h2>
+            <span class="author">作者：郭金瑞</span>
+            <span class="time">时间：2026-09-28</span>
+        </div>
+    </div>
+
+    <div class="box">
+        <a href="#">
+            <img src="./img/3.jpg" alt="">
+        </a>
+
+        <div class="txt">
+            <h2>郭金瑞的标题</h2>
+            <span class="author">作者：郭金瑞</span>
+            <span class="time">时间：2026-09-28</span>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="郭金瑞的高级网页设计课堂实践作品集首页">
+  <title>郭金瑞 | 高级网页设计课堂实践</title>
+  <style>
+    :root {
+      --ink: #18252e;
+      --muted: #64727a;
+      --paper: #f7f4ed;
+      --paper-deep: #ece7dc;
+      --teal: #116b68;
+      --teal-dark: #0a4d4c;
+      --coral: #e8795d;
+      --yellow: #f2c867;
+      --line: rgba(24, 37, 46, 0.14);
+      --shadow: 0 18px 45px rgba(24, 37, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(242, 200, 103, 0.24), transparent 28%),
+        radial-gradient(circle at 92% 32%, rgba(17, 107, 104, 0.13), transparent 25%),
+        var(--paper);
+      font-family: Georgia, "Noto Serif SC", "Microsoft YaHei", serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-shell {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--teal-dark);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--paper);
+      background: var(--teal);
+      border-radius: 50% 50% 50% 8px;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      transform: rotate(-8deg);
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 24px;
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+
+    .topbar nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .topbar nav a:hover,
+    .topbar nav a:focus-visible {
+      color: var(--coral);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 60px;
+      align-items: center;
+      min-height: 490px;
+      padding: 74px 0 82px;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 5%;
+      bottom: 6%;
+      width: 126px;
+      height: 126px;
+      border: 1px solid rgba(232, 121, 93, 0.45);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--coral);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin-bottom: 22px;
+      color: var(--teal-dark);
+      font-size: clamp(42px, 7vw, 84px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      color: var(--muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+    }
+
+    .hero-note {
+      justify-self: end;
+      max-width: 330px;
+      padding: 30px;
+      color: var(--paper);
+      background: var(--teal);
+      box-shadow: var(--shadow);
+      transform: rotate(3deg);
+    }
+
+    .hero-note::before {
+      display: block;
+      width: 42px;
+      height: 3px;
+      margin-bottom: 24px;
+      background: var(--yellow);
+      content: "";
+    }
+
+    .hero-note p {
+      margin-bottom: 0;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      color: var(--teal-dark);
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    .section-heading p {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+
+    .works-section {
+      padding: 42px 0 90px;
+      border-top: 1px solid var(--line);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .work-card {
+      position: relative;
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      padding: 26px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--line);
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .work-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--card-accent, var(--teal));
+      content: "";
+    }
+
+    .work-card:hover,
+    .work-card:focus-within {
+      background: #fffdf8;
+      box-shadow: 0 14px 30px rgba(24, 37, 46, 0.1);
+      transform: translateY(-6px);
+    }
+
+    .card-number {
+      margin-bottom: 26px;
+      color: var(--card-accent, var(--teal));
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .work-card h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .work-card p {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .work-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      color: var(--teal-dark);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .work-link span {
+      transition: transform 180ms ease;
+    }
+
+    .work-link:hover span,
+    .work-link:focus-visible span {
+      transform: translateX(5px);
+    }
+
+    .prompt-section {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 48px;
+      padding: 42px 0 80px;
+      border-top: 1px solid var(--line);
+    }
+
+    .prompt-section h2 {
+      margin-bottom: 10px;
+      color: var(--teal-dark);
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    .prompt-section > div > p {
+      color: var(--muted);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+    }
+
+    blockquote {
+      margin: 0;
+      padding: 24px 28px;
+      color: var(--ink);
+      background: rgba(242, 200, 103, 0.22);
+      border-left: 4px solid var(--coral);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+    }
+
+    .footer {
+      padding: 22px 0 30px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding: 58px 0 70px;
+      }
+
+      .hero-note {
+        justify-self: start;
+        transform: rotate(-2deg);
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .prompt-section {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page-shell {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .topbar {
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .topbar nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 8px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">G</span>
+        <span>GUO JINRUI<br>WEB PRACTICE</span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="#works">课堂作品</a>
+        <a href="#prompt">本次任务</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">ADVANCED WEB DESIGN · CLASS PRACTICE</p>
+          <h1 id="page-title">高级网页设计<br>课堂实践</h1>
+          <p class="hero-copy">这里记录郭金瑞在网页设计课程中的练习页面，从 HTML 标签、CSS 基础与布局，到响应式设计和 JavaScript，逐步搭建自己的前端学习档案。</p>
+        </div>
+        <aside class="hero-note">
+          <p>把每一个标签写清楚，把每一次布局做扎实。</p>
+        </aside>
+      </section>
+
+      <section class="works-section" id="works" aria-labelledby="works-title">
+        <div class="section-heading">
+          <h2 id="works-title">课堂作品集</h2>
+          <p><span id="works-count">47</span> 个本地网页 · 点击卡片即可访问</p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">01 / HTML</div>
+            <h3>第一次课 HTML 标签</h3>
+            <p>认识网页结构、常用标签、图片、表格、链接与语义化内容。</p>
+            <a class="work-link" href="html.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">02 / CSS</div>
+            <h3>CSS 基础</h3>
+            <p>演示行内、内嵌与外联三种 CSS 引入方式，以及基础选择器。</p>
+            <a class="work-link" href="css.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #d39b28;">
+            <div class="card-number">03 / BOX MODEL</div>
+            <h3>精选商品卡片</h3>
+            <p>使用宽度、内边距、边框和圆角完成一个基础盒模型案例。</p>
+            <a class="work-link" href="css样式优先级.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">04 / PRIORITY</div>
+            <h3>CSS 样式优先级</h3>
+            <p>通过商品卡片案例观察标签、class 与 ID 选择器的样式覆盖关系。</p>
+            <a class="work-link" href="郭金瑞24001011125.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">05 / LAYOUT</div>
+            <h3>第三次 CSS 布局</h3>
+            <p>练习页面头部、导航、内容区、侧栏、广告与固定元素的布局。</p>
+            <a class="work-link" href="第三次CSS布局郭金瑞.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #d39b28;">
+            <div class="card-number">06 / CSS3 SELECTORS</div>
+            <h3>CSS3 选择器</h3>
+            <p>通过课堂案例练习 CSS3 选择器的使用。</p>
+            <a class="work-link" href="Gjr第五周CSS3选择器.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">07 / FLEX</div>
+            <h3>第四周 Flex 布局</h3>
+            <p>练习使用 Flex 排列和对齐页面元素。</p>
+            <a class="work-link" href="Gjr第四周Flex布局.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">08 / FLEX CONTENT</div>
+            <h3>左图右文布局</h3>
+            <p>使用 Flex 实现图片与文字并排展示。</p>
+            <a class="work-link" href="Gjr第五周flex左图右文.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">09 / VIDEO WALL</div>
+            <h3>Flex 视频墙</h3>
+            <p>使用 Flex 布局组织视频展示区域。</p>
+            <a class="work-link" href="Gjr Flex视频墙.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">10 / TWO-COLUMN</div>
+            <h3>一左一右布局</h3>
+            <p>练习页面左右分栏的基础布局方式。</p>
+            <a class="work-link" href="第四周一左一右gjr.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">11 / SVG NAVIGATION</div>
+            <h3>SVG 自适应导航</h3>
+            <p>制作固定在页面底部、宽度自适应的 SVG 导航。</p>
+            <a class="work-link" href="第七周基于svg的自适应宽度固定下导航.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #d39b28;">
+            <div class="card-number">12 / ICON FONT</div>
+            <h3>字体图标</h3>
+            <p>查看并使用项目中的字体图标资源。</p>
+            <a class="work-link" href="第七周字体图标.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">13 / MEDIA QUERY</div>
+            <h3>媒体查询</h3>
+            <p>使用媒体查询适配不同屏幕尺寸。</p>
+            <a class="work-link" href="第八周媒体查询Gjr.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">14 / JAVASCRIPT</div>
+            <h3>JavaScript 练习</h3>
+            <p>查看 JavaScript 课堂练习页面。</p>
+            <a class="work-link" href="第八周java script.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">15 / JS VARIABLES</div>
+            <h3>JavaScript 变量与类型</h3>
+            <p>演示变量、数据类型、运算符与 NaN 等基础内容。</p>
+            <a class="work-link" href="第八周Java Script变量.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">16 / ICON FONT DEMO</div>
+            <h3>字体图标演示页</h3>
+            <p>浏览 fonts 目录中的图标字体演示页面。</p>
+            <a class="work-link" href="fonts/demo_index.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">17 / DOM</div>
+            <h3>第九周 DOM 操作</h3>
+            <p>练习修改元素内容与样式、读取节点信息及操作列表元素。</p>
+            <a class="work-link" href="第九周DOM.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">18 / EVENTS</div>
+            <h3>第九周事件</h3>
+            <p>练习为页面元素绑定事件并响应用户操作。</p>
+            <a class="work-link" href="第九周事件.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">19 / BUILT-IN OBJECTS</div>
+            <h3>第九周内置对象</h3>
+            <p>学习 JavaScript 内置对象及其常用属性与方法。</p>
+            <a class="work-link" href="第九周内置对象.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #d39b28;">
+            <div class="card-number">20 / FUNCTIONS</div>
+            <h3>第九周函数</h3>
+            <p>练习 JavaScript 函数的定义与调用。</p>
+            <a class="work-link" href="第九周函数.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">21 / ARRAY METHODS</div>
+            <h3>第九周数组方法</h3>
+            <p>练习 JavaScript 数组的常用操作方法。</p>
+            <a class="work-link" href="第九周数组方法.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">22 / ARRAY METHODS ADVANCED</div>
+            <h3>第九周数组方法进阶</h3>
+            <p>继续练习数组方法及其在数据处理中的应用。</p>
+            <a class="work-link" href="第九周数组方法进阶.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">23 / EVENT PARAMETERS</div>
+            <h3>第十周事件参数</h3>
+            <p>学习事件对象与事件处理函数中的参数。</p>
+            <a class="work-link" href="第十周事件参数.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">24 / TABS</div>
+            <h3>第十一周 Tabs 选项卡</h3>
+            <p>通过课堂练习实现选项卡切换效果。</p>
+            <a class="work-link" href="第十一周Tabs选项卡初版.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #d39b28;">
+            <div class="card-number">25 / TABS CLASS TEST</div>
+            <h3>Tabs 选项卡课堂测试</h3>
+            <p>完成包含每日、每周、每月与全部排行的选项卡练习。</p>
+            <a class="work-link" href="第十一周Tabs选项卡课堂测试.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">26 / BILIBILI DESIGN</div>
+            <h3>哔哩哔哩网页设计</h3>
+            <p>浏览以哔哩哔哩首页为主题的网页设计练习。</p>
+            <a class="work-link" href="Gjr%20bilibili网页设计/index.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">27 / COURSE SUPPLEMENT</div>
+            <h3>补充字体图标演示</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="网站补充资源/nfont/demo_index.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">28 / COURSE SUPPLEMENT</div>
+            <h3>第八周 Promise</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第八周Promise.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">29 / COURSE SUPPLEMENT</div>
+            <h3>第六周用背景图片代替</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第六周用背景图片代替.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">30 / COURSE SUPPLEMENT</div>
+            <h3>自适应视频卡片墙</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="自适应视频卡片墙.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">31 / COURSE SUPPLEMENT</div>
+            <h3>第七周幻灯片</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第七周幻灯片.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">32 / COURSE SUPPLEMENT</div>
+            <h3>第七周溢出动画</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第七周溢出动画.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">33 / COURSE SUPPLEMENT</div>
+            <h3>第八周JavaScript变量提升与数值处理</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第八周JavaScript变量提升与数值处理.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">34 / COURSE SUPPLEMENT</div>
+            <h3>第八周对象</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第八周对象.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">35 / COURSE SUPPLEMENT</div>
+            <h3>第十周scroll事件</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第十周scroll事件.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">36 / COURSE SUPPLEMENT</div>
+            <h3>第十周手机事件</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第十周手机事件.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">37 / COURSE SUPPLEMENT</div>
+            <h3>第四周Flex布局上图下文</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第四周Flex布局上图下文.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">38 / COURSE SUPPLEMENT</div>
+            <h3>第四周Flex自适应宽度</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第四周Flex自适应宽度.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">39 / COURSE SUPPLEMENT</div>
+            <h3>第四周一左一右</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="第四周一左一右.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">40 / COURSE SUPPLEMENT</div>
+            <h3>HTML 表单补充</h3>
+            <p>课程查漏补缺 · 网站参考补充</p>
+            <a class="work-link" href="HTML表单补充.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">41 / JSON</div>
+            <h3>第十一周 JSON</h3>
+            <p>从外部 JSON 文件读取数据，解析并渲染到页面。</p>
+            <a class="work-link" href="第十一周JSON.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #116b68;">
+            <div class="card-number">42 / AJAX</div>
+            <h3>第十一周 AJAX 读取 JSON</h3>
+            <p>使用 XMLHttpRequest 读取 json-server 数据并渲染课程列表。</p>
+            <a class="work-link" href="第十一周AJAX读取JSON.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #287d8a;">
+            <div class="card-number">43 / AJAX DATA</div>
+            <h3>第十二周 AJAX 获取数据</h3>
+            <p>使用 XMLHttpRequest 请求文章列表、筛选分类并动态生成卡片。</p>
+            <a class="work-link" href="第十二周AJAX获取数据.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #e8795d;">
+            <div class="card-number">44 / FETCH DATA</div>
+            <h3>第十二周 Fetch 获取数据</h3>
+            <p>使用 Fetch 和 async/await 读取 JSON，处理异常并按标签筛选。</p>
+            <a class="work-link" href="第十二周Fetch获取数据.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" style="--card-accent: #7c6a9c;">
+            <div class="card-number">45 / JSON FRONTEND</div>
+            <h3>微博城市日常前端</h3>
+            <p>通过原生前端页面展示微博、用户与评论数据的综合案例。</p>
+            <a class="work-link" href="frontend/index.html">打开网页 <span aria-hidden="true">→</span></a>
+          </article>
+<article class="work-card" style="--card-accent:#116b68"><div class="card-number">46 / POSITION</div><h3>第四周上图下文绝对定位</h3><p>切换定位边界，查看图片与文字在卡片中的位置。</p><a class="work-link" href="第四周上图下文绝对定位.html">打开网页 <span aria-hidden="true">→</span></a></article>
+<article class="work-card" style="--card-accent:#116b68"><div class="card-number">47 / WEB FINAL</div><h3>期末项目 · 科技视界</h3><p>浏览科技新闻与原创图文，体验分类筛选、关键词搜索与详情阅读。</p><a class="work-link" href="web-final/index.html">打开网页 <span aria-hidden="true">→</span></a></article>
+        </div>
+      </section>
+
+      <section class="prompt-section" id="prompt" aria-labelledby="prompt-title">
+        <div>
+          <h2 id="prompt-title">本次任务</h2>
+          <p>页面中保留本次创建首页的提示词，作为课堂实践的任务记录。</p>
+        </div>
+        <blockquote>创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为郭金瑞的《高级网页设计》课堂实践，美化页面，页面中包括本提示词。</blockquote>
+      </section>
+    </main>
+
+    <footer class="footer">郭金瑞 · 高级网页设计课堂实践 · <span id="current-year">2026</span></footer>
+  </div>
+
+  <script>
+    const workCards = document.querySelectorAll('.work-card');
+    const worksCount = document.querySelector('#works-count');
+    const currentYear = document.querySelector('#current-year');
+
+    if (worksCount) {
+      worksCount.textContent = String(workCards.length);
+    }
+
+    if (currentYear) {
+      currentYear.textContent = String(new Date().getFullYear());
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001011125 郭金瑞 第八周对象.html</title>
+    <!-- 对象分三种：
+     1、内置对象：Object、Array、Date、Math
+     2、宿主对象：由宿主环境提供的对象，如浏览器window、document、navigator等
+     3、自定义对象：通过new关键字创建的对象
+ -->
+<!-- 来源：https://musical-genie-f783e6.netlify.app/；按郭金瑞课程目录整理。 -->
+</head>
+<body>
+    <script>
+        var obj = {
+        gjrname:"郭金瑞",
+        gjrage:18,
+        gjrsex:"男",
+        gjrheight:195, // 对象的属性
+        gjrweight:160, // 对象的属性
+        gjrhobbies:['篮球','足球'], // 对象的属性
+        bir:function(){
+            // var date = new Date();
+            // var year = date.getFullYear();
+            // return year-this.gjrage;
+            return new Date().getFullYear()-this.gjrage; // 对象的属性
+        },
+        eat:function(t){
+            console.log(this.gjrname+" ate at "+t+"o'clock"); // 对象的属性
+        }
+
+    };
+    // 访问对象的属性和方法
+    console.log(obj.gjrname); // 输出: 郭金瑞
+    console.log(obj["gjrname"]); // 输出: 郭金瑞
+    console.log(obj.bir());
+    // 修改对象的属性
+    obj.gjrage=23;
+    console.log(obj.gjrage);
+    //删除对象的属性
+    console.log(obj.gjrsex);
+    delete obj.gjrsex;
+    console.log(obj.gjrsex); // 输出: undefined
+    //调用方法
+    obj.eat(12); // 输出: 郭金瑞 ate at 12o'clock
+    // 遍历对象的属性
+    for (var key in obj) {
+        //console.log(key + " : " + obj[key]);
+        console.log(key); // 输出: gjrname,gjrage,gjrheight,gjrweight,bir,eat
+        console.log(obj[key]); // 输出: 郭金瑞,23,195,160,function(){...},function(){...}
+    }
+    // 判断对象是否有某个属性
+    console.log("gjrname" in obj); // 输出: true
+    console.log("gjrsex" in obj); // 输出: false
+    console.log(obj.hasOwnProperty("gjrname")); // 输出: true,判断对象自身是否包含某个属性
+    
+    </script>
+
+</body>
+</html>

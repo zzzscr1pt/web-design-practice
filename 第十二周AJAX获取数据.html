@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十二周 · AJAX 获取数据 | 郭金瑞</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:36px 5vw;max-width:1140px;background:#f6f5ed;color:#163937;font:16px/1.7 system-ui}a,small{color:#116b68}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em;margin:36px 0 10px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin:24px 0}article,figure,aside{margin:0;background:white;border:1px solid #dedfd5;border-radius:16px;overflow:hidden;padding:22px}input,select,button{max-width:100%;padding:10px 16px;border-radius:9px;border:1px solid #babbaf;font:inherit}button{background:#116b68;color:white;cursor:pointer;border:none}button:hover{background:#164644}button:disabled{opacity:.5}svg{width:100%;display:block;border-radius:10px}h2{font-size:21px}footer{border-top:1px solid #ccc;padding-top:15px;margin-top:35px}
+</style><header><a href="index.html">← 课堂作品集</a><small>GUO JINRUI　/　AJAX</small></header><h1>第十二周 · AJAX 获取数据</h1><p>用 XMLHttpRequest 请求文章列表，解析 JSON 并生成卡片。</p><div class="bar"><select aria-label="按标签筛选"><option value="">全部分类</option><option>布局</option><option>脚本</option></select><a href="database/list.json">查看原始 JSON</a><button>重新加载</button></div><p role="status"></p><section></section><footer>郭金瑞　24001011125　·　高级网页设计</footer><script>function request(url){const xhr=new XMLHttpRequest();xhr.open('GET',url,true);xhr.timeout=8000;
+xhr.onload=()=>{try{if(xhr.status!==200)throw Error('HTTP '+xhr.status);show(JSON.parse(xhr.responseText))}catch(e){fail(e)}};
+xhr.onerror=xhr.ontimeout=()=>fail(Error('网络异常或超时'));xhr.send()}
+const q=s=>document.querySelector(s),box=q('section'),msg=q('[role]'),btn=q('button'),filter=q('select');
+let rows=[];
+function fail(e){btn.disabled=false;msg.textContent='加载失败，请通过 HTTP 服务访问。'+e.message}
+function show(data){if(!Array.isArray(data))throw Error('需要数组');rows=data;btn.disabled=false;render()}
+function render(){box.replaceChildren();const list=rows.filter(x=>!filter.value||x.tag===filter.value);msg.textContent='共 '+list.length+' 条课堂记录';
+for(const x of list){const card=document.createElement('article');for(const [name,value] of [['small',x.tag+' · '+x.author+' · '+x.date],['h2',x.title],['p',x.desc],['a','打开练习 →']]){const el=document.createElement(name);el.textContent=value;if(name==='a')el.href=x.url;card.append(el)}box.append(card)}}
+filter.onchange=render;btn.onclick=()=>{btn.disabled=true;box.replaceChildren();msg.textContent='读取中…';request('database/list.json')};btn.click()</script></html>

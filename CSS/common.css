@@ -1,0 +1,9 @@
+/* 5、群组选择器 */
+h1,
+h2,
+p,
+ul,
+div {
+  margin: 0;
+  padding: 0;
+}

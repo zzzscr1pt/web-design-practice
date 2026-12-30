@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-11-2 郭金瑞 事件参数</title>
+    <style>
+        #box{
+            height :1000px;
+            background-color:#7decdf;
+
+
+
+
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <input type="text" id="input" placeholder="键入回车结束">
+        <h2 id="h2">郭金瑞 事件参数</h2>
+    </div>
+    <script>
+        var box = document.getElementById("box");
+        var h2 = document.getElementById("h2");
+        var input = document.getElementById("input");
+
+        box.onmousemove =function(e){   
+            console.log(e);
+            h2.innerHTML = e.offsetX + "px, " + e.offsetY + "px"
+            + "；" + e.clientX + "px, " + e.clientY + "px"
+        }
+        input.onkeyup = function(e){
+            console.log(e.key);
+            if (e.key === "Enter" && !e.isComposing) {
+                h2.textContent = "输入结束：" + input.value;
+                input.blur();
+            }
+        }
+        
+    </script>
+</body>
+</html>

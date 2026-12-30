@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f4f8fc;
+    color: #25384a;
+}
+
+/* 顶部区域 */
+#header {
+    background-color: #3b78b4;
+    min-width: 1200px;
+    height: 50px;
+    color: #fff;
+    padding: 10px 0;
+    position: relative;
+}
+
+/* Logo */
+#logo {
+    background-color: rgba(255, 255, 255, 0.2);
+    width: 40px;
+    height: 40px;
+    padding: 0 5px;
+    border-radius: 5px;
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    line-height: 40px;
+    text-align: center;
+}
+
+/* 右上角登录文字 */
+#login {
+    position: absolute;
+    right: 20px;
+    top: 25px;
+}
+
+#main {
+    min-width: 1200px;
+}
+
+/* 导航栏 */
+#nav {
+    background-color: #245681;
+    color: #fff;
+    padding: 12px 20px;
+}
+
+/* 主要内容区域 */
+#content {
+    width: 75%;
+    min-height: 400px;
+    background-color: #edf4fa;
+    padding: 20px;
+    box-sizing: border-box;
+    float: left;
+}
+
+/* 文章卡片 */
+.article-card {
+    background-color: #fff;
+    border: 1px solid #d3e2ef;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+.article-card h2 {
+    color: #2f6597;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.article-card p {
+    color: #52697d;
+    line-height: 28px;
+}
+
+/* 侧边栏 */
+#aside {
+    width: 25%;
+    min-height: 400px;
+    background-color: #d9eaf7;
+    padding: 20px;
+    box-sizing: border-box;
+    float: right;
+}
+
+#aside h3 {
+    color: #245681;
+    margin-bottom: 15px;
+}
+
+#aside input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #9bbbd4;
+    border-radius: 4px;
+}
+
+/* 登录按钮 */
+#aside button {
+    background-color: #3b78b4;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 25px;
+}
+
+/* 广告区域 */
+#ad {
+    clear: both;
+    background-color: #b9d8ef;
+    color: #234d70;
+    padding: 15px 20px;
+}
+
+#ad h3 {
+    margin-bottom: 8px;
+}
+
+/* 页脚 */
+#footer {
+    background-color: #193f63;
+    color: #fff;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center;
+}
+
+/* 固定元素 */
+#fixed {
+    position: fixed;
+    right: 0;
+    top: 0;
+    background-color: #326b9d;
+    color: #fff;
+    padding: 20px;
+}

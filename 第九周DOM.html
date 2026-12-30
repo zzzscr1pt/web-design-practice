@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-11-2 郭金瑞 DOM</title>
+
+    <style>
+        div, ul, h2 {
+            margin: 0;
+            padding: 0;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .list {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .list li {
+            width: 160px;
+            height: 160px;
+            line-height: 160px;
+            text-align: center;
+            background-color: aqua;
+            color: red;
+            margin: 10px;
+            font-size: 60px;
+            transition: all .6s;
+            cursor: pointer;
+        }
+
+        .list li.clicked {
+            background-color: orange;
+            color: white;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <button>改变h2的html和css</button>
+    <button>在h2中显示li的nodeName和nodeType</button>
+    <button>点击后，点击任意li都可以切换类，包括相邻节点</button>
+    <button>点击后，双击任意li可以将其删除</button>
+    <button>克隆</button>
+    <button>点击后，onmousemove时，li内显示你的名字</button>
+    <button>点击后，onmousemove时，li内显示你的学号后四位</button>
+
+    <div id="box">
+        <h2>郭金瑞 DOM</h2>
+
+        <ul class="list">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+            <li>6</li>
+            <li>7</li>
+            <li>8</li>
+            <li>9</li>
+            <li>10</li>
+        </ul>
+    </div>
+
+    <script>
+        var box = document.getElementById("box");
+        var btns = document.getElementsByTagName("button");
+        console.log(btns);
+
+        var h2 = box.querySelector("h2");
+        var u1 = box.querySelector("ul");
+        var li = u1.getElementsByTagName("li");
+
+        console.log(btns, box, h2, u1, li);
+
+        btns[0].onclick = () => {
+            h2.innerHTML = "Guojinrui Javascript";
+            h2.style.cssText = "color:red; font-size:36px";
+            h2.style.backgroundColor = "pink";
+            h2.style.setProperty("height", "100px");
+            h2.classList.toggle("clicked");
+        };
+
+        btns[1].onclick = () => {
+            if (li.length === 0) {
+                h2.textContent = "列表中暂无 li，请先点击克隆添加一个。";
+                return;
+            }
+            h2.innerHTML =
+                "li的nodeName是：" + li[0].nodeName +
+                "<br>li的nodeType是：" + li[0].nodeType;
+        };
+
+        btns[2].onclick = () => {
+            // 在列表上处理事件，克隆出来的 li 也可以操作。
+            u1.onclick = function(e) {
+                if (e.target.tagName !== "LI") return;
+                var current = e.target;
+                current.classList.toggle("clicked");
+                if (current.previousElementSibling) {
+                    current.previousElementSibling.classList.toggle("clicked");
+                }
+                if (current.nextElementSibling) {
+                    current.nextElementSibling.classList.toggle("clicked");
+                }
+            };
+        };
+
+        btns[3].onclick = () => {
+            u1.ondblclick = function(e) {
+                if (e.target.tagName === "LI") {
+                    u1.removeChild(e.target);
+                }
+            };
+        };
+
+        btns[4].onclick = () => {
+            if (li.length > 0) {
+                u1.appendChild(li[li.length - 1].cloneNode(true));
+            } else {
+                var item = document.createElement("li");
+                item.textContent = "1";
+                u1.appendChild(item);
+            }
+        };
+
+        btns[5].onclick = () => {
+            u1.onmousemove = function(e) {
+                if (e.target.tagName === "LI") {
+                    e.target.textContent = "郭金瑞";
+                    e.target.style.fontSize = "32px";
+                }
+            };
+        };
+
+        btns[6].onclick = () => {
+            u1.onmousemove = function(e) {
+                if (e.target.tagName === "LI") {
+                    e.target.textContent = "1125";
+                    e.target.style.fontSize = "48px";
+                }
+            };
+        };
+    </script>
+</body>
+</html>

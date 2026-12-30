@@ -1,0 +1,75 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+#header {
+    min-width: 100vh;
+    height: 50px;
+    background-color: #f00;
+    color: #fff;
+    padding: 10px 0;
+}
+/* 使用绝对定位实现一左一右布局 */
+#logo {
+    background-color:rgba(0, 0, 0, .1);
+    width: 40px;
+    height: 40px;
+    padding: 0 5px;
+    border-radius: 5px;
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+#login {
+    background-color:rgba(0, 0, 0, .1);
+    width: 40px;
+    height: 40px;
+    padding: 0 5px;
+    border-radius: 5px;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+#main {
+    width: 100%;
+    margin: 0 auto; /* 外边框 居中显示 */
+    background-color: #ccc;
+}
+#nav {
+    color: #5d3232;
+    background-color: #999;
+    text-align: center; /* 文字居中 */
+    padding: 10px 0; /* 内边距 上下 0 左右 10px */
+    margin: 2px 0; /* 外边距 左右 0 上下 2px */
+}
+#content {
+    background-color: #e7db2f;
+    height: 500px;
+    float: left; /* 左浮动 */
+    box-sizing: border-box; /* 盒子模型 */
+    width: 50%; /* 宽度百分比 */
+}
+#aside {
+    background-color: #32b0d0;
+    height: 500px;
+    float: right; /* 右浮动 */
+    width: 50%; /* 宽度百分比 */
+    box-sizing: border-box; /* 盒子模型 */
+}
+#ad {
+    background-color: #fff;
+    clear: both; /* 清除浮动 both */
+}
+#footer {
+    background-color: rgb(134, 7, 7);
+    color: #fff;
+    text-align: center; /* 文字居中 */
+    padding: 10px 0; /* 内边距 上下 0 左右 10px */
+    margin: 2px 0; /* 外边距 左右 0 上下 2px */
+}
+/* 固定元素布局 */
+#fixed {
+    position: fixed; /* 固定定位 */
+    right: 0; /* 右边 */
+    top: 0; /* 底边 */
+}

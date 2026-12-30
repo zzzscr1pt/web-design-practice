@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1125 郭金瑞 CSS3选择器</title>
+
+    <style>
+        .parent {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .parent h2 {
+            width: 100%;
+            text-align: center;
+            margin: 8px;
+        }
+
+        .box {
+            width: 160px;
+            height: 160px;
+            background-color: #ccc;
+            margin: 8px;
+            text-align: center;
+            line-height: 160px;
+        }
+
+     /* 选择.box，且它的父元素的第3个子元素，
+   hover表示鼠标悬停时改变样式 */
+         .box:nth-child(3):hover {
+             background-color: blue;
+             border-radius: 10px 20px 30px 40px;
+        }
+
+        .box:nth-child(4):hover {
+            background-color: #c00;
+            box-shadow: -5px 5px 10px #000;
+        }
+        .box:nth-of-type(4):hover {
+            font-size: 100px;
+            text-shadow: 5px 5px 10px #0cc;            
+        }
+        .box:nth-of-type(5) {
+            background:linear-gradient( #f00, #0f0, #00f);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="parent">
+        <h2>CSS3选择器</h2>
+
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+        <div class="box">9</div>
+        <div class="box">10</div>
+        <div class="box">11</div>
+        <div class="box">12</div>
+    </div>
+</body>
+</html>

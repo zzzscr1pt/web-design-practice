@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001011125 郭金瑞 变量提升与数值处理</title>
+<!-- 来源：https://musical-genie-f783e6.netlify.app/；按郭金瑞课程目录整理。 -->
+</head>
+<body>
+
+    <script>
+        //1、let和var的区别
+
+        {
+            let a = 10; //使用let声明的变量a在块级作用域内有效
+            console.log("let a:" + a, "类型：" + typeof a); // 输出: 10
+            var b = 20; //使用var声明的变量b在全局作用域内有效
+            console.log("var b:" + b, "类型：" + typeof b); // 输出: 20
+        }
+        // console.log("let a:" + a, "类型：" + typeof a); // 报错，因为a只在块级作用域内有效
+        console.log("var b:" + b, "类型：" + typeof b); // 输出: 20
+        //2、变量提升
+        console.log("变量提升示例：");
+    
+        console.log("赋值前的 c：", c);
+        var c = 30; //使用var声明的变量c在全局作用域
+        //console.log("变量c:", +c+",  类型：" + typeof c); // 输出: undefined,变量c在声明之前被提升，但未赋值
+        //console.log("变量d:", +d+",  类型：" + typeof d); // 输出变量d的值和类型
+        let d = 40; //使用let声明的变量d在块级作用域内有效
+        console.log("变量d:", +d+",  类型：" + typeof d); // 输出变量d的值和类型
+        //3、数值处理:parseInt()、parseFloat()、toFixed()、toPrecision()
+        console.log("数值处理示例：");
+        var num1 = "123.45"; // 字符串类型的数字
+        //parseInt函数将字符串转换为整数，忽略小数部分，碰到非数字字符时停止转换
+        console.log(typeof(num1)+";parseInt(num1):"+ parseInt(num1)+";类型："+typeof parseInt(num1)); // 输出: 123
+        console.log(parseInt("123abc")); // 输出: 123
+        console.log(parseInt("abc123")); // 输出: NaN
+        //判断是否为整数
+        console.log(parseInt(c) === parseFloat(c)); // 输出: true
+        console.log(Number.isInteger(c)); // 使用Number.isInteger()方法判断是否为整数，输出: true
+        //toFixed()方法将数字转换为字符串，并保留指定位数的小数
+        console.log(3.333333.toFixed(2));// 输出: 3.33,保留两位小数
+    </script>
+</body>
+</html>

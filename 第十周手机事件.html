@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001011125 郭金瑞 手机事件</title>
+    <style>
+        body,div{
+            margin: 0;
+            padding: 0;
+        }
+        #box,body,html{
+            height: 100%;
+        }
+        #box{
+            line-height: 150%;
+            font-size: 5vw;
+            color: #0d56ae;
+            text-align: center;
+            background-color: #7f1be3;
+        }
+    </style>
+<!-- 来源：https://musical-genie-f783e6.netlify.app/；按郭金瑞课程目录整理。 -->
+</head>
+<body>
+    <div id="box">郭金瑞的手机事件</div>
+    <script>
+        var box = document.getElementById("box");
+        //定义变量，存储触屏时的x坐标和y坐标，时间
+        var x,y,t;
+        box.ontouchstart = (e) => {
+            //获取触屏时的x坐标和y坐标，时间
+            var touch = e.targetTouches[0];
+            x = touch.pageX;
+            y = touch.pageY;
+            console.log(x,y);
+            t = new Date().getTime();
+            box.innerHTML = "您触屏了！";
+        }
+        box.ontouchend = (e) => {
+            var touch = e.changedTouches[0];
+            var x2 = touch.pageX;
+            var y2 = touch.pageY;
+            console.log(x2,y2);
+            var dx = x2 - x, dy = y2 - y;
+            if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+                box.textContent = "您点击了屏幕！";
+                return;
+            }
+            var direction = Math.abs(dx) >= Math.abs(dy)
+                ? (dx > 0 ? "向右" : "向左")
+                : (dy > 0 ? "向下" : "向上");
+            var speed = Date.now() - t < 300 ? "快滑" : "慢滑";
+            box.textContent = "您" + direction + "滑动了！（" + speed + "）";
+        }
+    </script>
+</body>
+</html>

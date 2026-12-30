@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第九周函数</title>
+</head>
+<body>
+    <button onclick="f1()">点击我</button>
+
+    <script>
+        // 无返回值、无形参的函数
+        function f1() {
+            alert("你点击了我");
+        }
+
+        // 判断是否为整数
+        var f3 = function(n) {
+            return parseInt(n) === n;
+        };
+
+        console.log(f3(1.6));
+        //箭头函数
+        var a=12;
+        var f4 =( )=>{
+            var b=(a=7)
+            console.log(a,b)
+        }
+        f4()
+        //console.log("没有调用f4函数,a,b",a,b)
+    </script>
+</body>
+</html>

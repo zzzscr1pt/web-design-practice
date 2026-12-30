@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>20261016 郭金瑞 Flex视频墙</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f2f5f9;
+        }
+
+        h1 {
+            margin: 0 0 25px;
+            text-align: center;
+            color: #333333;
+        }
+
+        /* Flex 视频墙 */
+        .video-wall {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 每一个视频卡片 */
+        .video-item {
+            flex: 1 1 420px;
+            max-width: 520px;
+            padding: 12px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-item video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background-color: #000000;
+            border-radius: 7px;
+        }
+
+        .video-item h3 {
+            margin: 12px 0 3px;
+            text-align: center;
+            color: #444444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>脆皮捏捏合集</h1>
+
+    <div class="video-wall">
+
+        <div class="video-item">
+            <video src="./video/蛋糕.mp4" controls></video>
+            <h3>蛋糕</h3>
+        </div>
+
+        <div class="video-item">
+            <video src="./video/面包.mp4" controls></video>
+            <h3>面包</h3>
+        </div>
+
+        <div class="video-item">
+            <video src="./video/奶酪.mp4" controls></video>
+            <h3>奶酪</h3>
+        </div>
+
+        <div class="video-item">
+            <video src="./video/咖啡豆.mp4" controls></video>
+            <h3>咖啡豆</h3>
+        </div>
+
+    </div>
+
+</body>
+</html>

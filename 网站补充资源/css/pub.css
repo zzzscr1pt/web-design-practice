@@ -1,0 +1,20 @@
+h1,h2,h3,h4,h5,h6,p,ul,div,body,dd,dl,dt,form{
+    margin: 0;
+    padding: 0;
+}
+ul{
+    list-style: none; /*去掉列表前面的点*/
+}
+a{
+    text-decoration: none; /*去掉链接的下划线*/
+}
+img{
+    border: none;  /*去掉图片的边框*/
+}
+body{
+    min-width: 320px; /*最小宽度*/
+    margin: 0 auto; /*居中*/
+}
+html{
+    font-size: 3.4vw; /*根元素字体大小*/
+}

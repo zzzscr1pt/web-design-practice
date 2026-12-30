@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>微博 · 城市日常</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="微博首页">
+        <span class="brand-mark" aria-hidden="true">微</span>
+        <span>微博<span class="brand-dot">.</span></span>
+      </a>
+      <span class="topbar-note">把日常说给世界听</span>
+      <button class="refresh-button" id="refresh-button" type="button">重新加载</button>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="内容导航">
+        <p class="eyebrow">WEIBO / 2026</p>
+        <h1>今天，<br>有什么新鲜事？</h1>
+        <nav class="view-tabs" aria-label="选择内容">
+          <button class="view-tab is-active" type="button" data-view="posts" aria-current="page">
+            <span>微博广场</span><span class="tab-count" id="posts-count">--</span>
+          </button>
+          <button class="view-tab" type="button" data-view="profiles">
+            <span>认识大家</span><span class="tab-count" id="profiles-count">--</span>
+          </button>
+          <button class="view-tab" type="button" data-view="comments">
+            <span>最新评论</span><span class="tab-count" id="comments-count">--</span>
+          </button>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-status" role="status" aria-live="polite">正在连接微博数据库</span>
+        </div>
+      </aside>
+
+      <section class="content-panel" aria-labelledby="section-title">
+        <div class="content-heading">
+          <div>
+            <p class="eyebrow" id="section-kicker">PUBLIC TIMELINE</p>
+            <h2 id="section-title">微博广场</h2>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">搜索当前内容</span>
+            <input id="search-input" type="search" placeholder="搜索这片广场" autocomplete="off">
+          </label>
+        </div>
+        <div class="feed" id="feed" aria-live="polite" aria-busy="true">
+          <p class="empty-state">正在整理最新动态……</p>
+        </div>
+        <footer class="content-footer">
+          <span>公开时间线</span>
+          <span>只读演示 · 原生 HTML / CSS / JavaScript</span>
+        </footer>
+      </section>
+
+      <aside class="right-rail" aria-label="广场信息">
+        <div class="rail-heading">
+          <p class="eyebrow">A LITTLE CORNER</p>
+          <h2>此刻广场</h2>
+        </div>
+        <div class="rail-stat">
+          <span class="rail-number" id="rail-posts">--</span>
+          <span>条日常微博</span>
+        </div>
+        <div class="rail-stat">
+          <span class="rail-number" id="rail-people">--</span>
+          <span>位分享者</span>
+        </div>
+        <p class="rail-note">从一杯咖啡，到第一次登顶。每件小事，都值得被认真记录。</p>
+        <div class="rail-stamp" aria-hidden="true">把日子<br>写下来</div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

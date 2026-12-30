@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001011125 郭金瑞 滚动事件</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        #head {
+            width: 100%;
+            height: 100px;
+            background-color: #0d56ae;
+            color: #6edc06;
+            line-height: 100px;
+            text-align: center;
+            font-size: 30px;
+            color: #6edc06;
+        }
+        #fixed {
+            background-color: #6edc06;
+            color: #0d56ae;
+            line-height: 100px;
+            text-align: center;
+            font-size: 30px;
+            color: #0d56ae;
+            position: sticky; /* 粘性定位 */
+            top: 0;     /* 固定在顶部 */
+
+        }
+        #main {
+            width: 100%;
+            height: 2000px;
+            background-color: #cd36eb;
+            color: #6edc06;
+            line-height: 2000px;
+            text-align: center;
+            font-size: 30px;
+            color: #6edc06;
+        }
+        #ad {
+            width: 100%;
+            height: 100px;
+            background-color: #f31ad9;
+            color: #0d56ae;
+            line-height: 100px;
+            text-align: center;
+            font-size: 30px;
+            color: #0d56ae;
+        }
+    </style>
+<!-- 来源：https://musical-genie-f783e6.netlify.app/；按郭金瑞课程目录整理。 -->
+</head>
+<body>
+    <div id="head">默认的头部</div>
+    <div id="fixed">滚动固定盒子</div>
+    <div id="main">主要内容</div>
+    <div id="ad">默认隐藏</div>
+    <script>
+        var ad = document.getElementById("ad");
+        ad.style.display = "none";
+        window.onscroll = () => {
+            var st=document.documentElement.scrollTop || document.body.scrollTop;
+            if(st>500){
+                ad.style.display = 'block';
+            }
+            else{
+                ad.style.display = 'none';
+            }
+        }
+        window.onscroll();
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "news": [
+    {
+      "Cheney_id": 1,
+      "Cheney_title": "端侧 AI，让智能更靠近每一个人",
+      "Cheney_summary": "当模型从云端走向设备，低延迟与隐私保护成为新的设计起点。",
+      "Cheney_category": "人工智能",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-19 09:00:00",
+      "Cheney_image": "images/Cheney_edge.svg",
+      "Cheney_content": "从端侧推理到低功耗设计，设备正在承担更多智能任务。\n端侧 AI 指在手机、电脑和传感器等本地设备执行推理。减少数据传输能够改善响应速度，也为隐私保护提供新的选择。\n模型压缩、量化与专用计算单元是重要的工程方向，开发者仍需要平衡准确率、内存占用与电池续航。\n本文为课程数据库测试用专题样稿，用于验证新闻列表、搜索、分类和详情功能。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 2,
+      "Cheney_title": "从晶圆到算力：理解芯片的精密世界",
+      "Cheney_summary": "从材料与制程出发，重新认识计算能力背后的工程细节。",
+      "Cheney_category": "芯片计算",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-18 09:00:00",
+      "Cheney_image": "images/Cheney_chip.svg",
+      "Cheney_content": "芯片把复杂的逻辑电路放进极小的空间。\n材料、制程和封装共同影响芯片的性能与可靠性，计算能力的提升需要多个环节协同。\n针对不同工作负载，芯片设计还要考虑访存带宽、散热和软件工具链，而不是仅比较单一性能数字。\n本文为课程测试用技术专题，不代表实时新闻报道。",
+      "Cheney_read_minutes": 4
+    },
+    {
+      "Cheney_id": 3,
+      "Cheney_title": "可重复使用火箭，如何改变空间探索",
+      "Cheney_summary": "从发射到回收，一次任务背后是一整套系统工程。",
+      "Cheney_category": "空间探索",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-17 09:00:00",
+      "Cheney_image": "images/Cheney_space.svg",
+      "Cheney_content": "可重复使用是一种降低航天器单次使用成本的技术路线。\n回收任务涉及制导、推进、结构和热防护等多个子系统，需要在复杂环境中完成精确控制。\n复用次数、维护成本与任务可靠性共同决定其实际价值，工程团队需要通过长期测试积累经验。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 5
+    },
+    {
+      "Cheney_id": 4,
+      "Cheney_title": "储能系统：把清洁能源留给需要的时刻",
+      "Cheney_summary": "可再生能源与储能协作，让电力系统更灵活。",
+      "Cheney_category": "绿色科技",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-16 09:00:00",
+      "Cheney_image": "images/Cheney_energy.svg",
+      "Cheney_content": "储能可以把电能转移到不同的使用时段。\n当风光发电随天气变化时，储能能够参与供需调节，但具体效果取决于容量、功率和控制策略。\n设计储能系统时应综合考虑效率、安全、寿命和回收，结合使用场景选择技术路线。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 5,
+      "Cheney_title": "智能出行的下一站，是更可靠的感知",
+      "Cheney_summary": "多传感器协同与清晰的人机交互同样重要。",
+      "Cheney_category": "未来出行",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-15 09:00:00",
+      "Cheney_image": "images/Cheney_mobility.svg",
+      "Cheney_content": "智能出行系统需要理解道路和交通参与者。\n摄像头、雷达与定位系统提供不同的信息，融合方法帮助系统在多种条件下判断环境。\n可靠性来自充分的场景测试、清晰的能力边界与合理的人机协作。\n本文为课程测试用专题样稿，不构成车辆使用建议。",
+      "Cheney_read_minutes": 4
+    },
+    {
+      "Cheney_id": 6,
+      "Cheney_title": "与机器人协作，重新设计日常工作",
+      "Cheney_summary": "从重复作业到协同任务，机器人应用首先需要理解场景。",
+      "Cheney_category": "人工智能",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-14 09:00:00",
+      "Cheney_image": "images/Cheney_robot.svg",
+      "Cheney_content": "机器人的落地需要把感知、规划与执行连成闭环。\n针对重复任务，良好的流程设计可以帮助机器人稳定工作；更开放的环境则需要更多适应能力。\n人机协作还应关注可解释的反馈、清晰的操作规范以及便于维护的设计。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 5
+    },
+    {
+      "Cheney_id": 7,
+      "Cheney_title": "光与数据之间：探索光子计算的可能",
+      "Cheney_summary": "用不同的物理方式思考信息处理，理解研究与应用之间的距离。",
+      "Cheney_category": "芯片计算",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-13 09:00:00",
+      "Cheney_image": "images/Cheney_photon.svg",
+      "Cheney_content": "光子计算研究如何利用光学器件处理信息。\n不同架构关注不同任务，系统性能不仅由计算器件决定，也受到数据转换与互连的影响。\n将研究方案转化为工程产品，需要验证精度、稳定性、制造与整体能耗。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 8,
+      "Cheney_title": "数字孪生，让城市运行变得可观察",
+      "Cheney_summary": "把现实数据映射到数字模型，为精细化管理提供依据。",
+      "Cheney_category": "绿色科技",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-12 09:00:00",
+      "Cheney_image": "images/Cheney_city.svg",
+      "Cheney_content": "数字孪生把物理对象的数据与数字模型连接起来。\n在城市管理中，模型能够帮助观察设备、能源和交通等系统的运行状态。\n可靠的数据采集、持续更新与适当的隐私保护，是建设这类系统的重要基础。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 4
+    }
+  ],
+  "gallery": [
+    {
+      "Cheney_id": 1,
+      "Cheney_title": "微光中的智能网络",
+      "Cheney_summary": "当模型从云端走向设备，低延迟与隐私保护成为新的设计起点。",
+      "Cheney_category": "人工智能",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-19 09:00:00",
+      "Cheney_image": "images/Cheney_edge.svg",
+      "Cheney_content": "一幅关于人工智能的本地原创矢量视觉作品。\n从端侧推理到低功耗设计，设备正在承担更多智能任务。\n端侧 AI 指在手机、电脑和传感器等本地设备执行推理。减少数据传输能够改善响应速度，也为隐私保护提供新的选择。\n模型压缩、量化与专用计算单元是重要的工程方向，开发者仍需要平衡准确率、内存占用与电池续航。\n本文为课程数据库测试用专题样稿，用于验证新闻列表、搜索、分类和详情功能。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 2,
+      "Cheney_title": "硅片上的微型城市",
+      "Cheney_summary": "从材料与制程出发，重新认识计算能力背后的工程细节。",
+      "Cheney_category": "芯片计算",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-18 09:00:00",
+      "Cheney_image": "images/Cheney_chip.svg",
+      "Cheney_content": "一幅关于芯片计算的本地原创矢量视觉作品。\n芯片把复杂的逻辑电路放进极小的空间。\n材料、制程和封装共同影响芯片的性能与可靠性，计算能力的提升需要多个环节协同。\n针对不同工作负载，芯片设计还要考虑访存带宽、散热和软件工具链，而不是仅比较单一性能数字。\n本文为课程测试用技术专题，不代表实时新闻报道。",
+      "Cheney_read_minutes": 4
+    },
+    {
+      "Cheney_id": 3,
+      "Cheney_title": "仰望轨道之外",
+      "Cheney_summary": "从发射到回收，一次任务背后是一整套系统工程。",
+      "Cheney_category": "空间探索",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-17 09:00:00",
+      "Cheney_image": "images/Cheney_space.svg",
+      "Cheney_content": "一幅关于空间探索的本地原创矢量视觉作品。\n可重复使用是一种降低航天器单次使用成本的技术路线。\n回收任务涉及制导、推进、结构和热防护等多个子系统，需要在复杂环境中完成精确控制。\n复用次数、维护成本与任务可靠性共同决定其实际价值，工程团队需要通过长期测试积累经验。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 5
+    },
+    {
+      "Cheney_id": 4,
+      "Cheney_title": "流动的清洁能量",
+      "Cheney_summary": "可再生能源与储能协作，让电力系统更灵活。",
+      "Cheney_category": "绿色科技",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-16 09:00:00",
+      "Cheney_image": "images/Cheney_energy.svg",
+      "Cheney_content": "一幅关于绿色科技的本地原创矢量视觉作品。\n储能可以把电能转移到不同的使用时段。\n当风光发电随天气变化时，储能能够参与供需调节，但具体效果取决于容量、功率和控制策略。\n设计储能系统时应综合考虑效率、安全、寿命和回收，结合使用场景选择技术路线。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 5,
+      "Cheney_title": "通往未来的道路",
+      "Cheney_summary": "多传感器协同与清晰的人机交互同样重要。",
+      "Cheney_category": "未来出行",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-15 09:00:00",
+      "Cheney_image": "images/Cheney_mobility.svg",
+      "Cheney_content": "一幅关于未来出行的本地原创矢量视觉作品。\n智能出行系统需要理解道路和交通参与者。\n摄像头、雷达与定位系统提供不同的信息，融合方法帮助系统在多种条件下判断环境。\n可靠性来自充分的场景测试、清晰的能力边界与合理的人机协作。\n本文为课程测试用专题样稿，不构成车辆使用建议。",
+      "Cheney_read_minutes": 4
+    },
+    {
+      "Cheney_id": 6,
+      "Cheney_title": "人与机器的协奏",
+      "Cheney_summary": "从重复作业到协同任务，机器人应用首先需要理解场景。",
+      "Cheney_category": "人工智能",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-14 09:00:00",
+      "Cheney_image": "images/Cheney_robot.svg",
+      "Cheney_content": "一幅关于人工智能的本地原创矢量视觉作品。\n机器人的落地需要把感知、规划与执行连成闭环。\n针对重复任务，良好的流程设计可以帮助机器人稳定工作；更开放的环境则需要更多适应能力。\n人机协作还应关注可解释的反馈、清晰的操作规范以及便于维护的设计。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 5
+    },
+    {
+      "Cheney_id": 7,
+      "Cheney_title": "光的计算诗篇",
+      "Cheney_summary": "用不同的物理方式思考信息处理，理解研究与应用之间的距离。",
+      "Cheney_category": "芯片计算",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-13 09:00:00",
+      "Cheney_image": "images/Cheney_photon.svg",
+      "Cheney_content": "一幅关于芯片计算的本地原创矢量视觉作品。\n光子计算研究如何利用光学器件处理信息。\n不同架构关注不同任务，系统性能不仅由计算器件决定，也受到数据转换与互连的影响。\n将研究方案转化为工程产品，需要验证精度、稳定性、制造与整体能耗。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 3
+    },
+    {
+      "Cheney_id": 8,
+      "Cheney_title": "一座城市的数字倒影",
+      "Cheney_summary": "把现实数据映射到数字模型，为精细化管理提供依据。",
+      "Cheney_category": "绿色科技",
+      "Cheney_source": "科技视界课程编辑部（测试数据）",
+      "Cheney_published_at": "2026-11-12 09:00:00",
+      "Cheney_image": "images/Cheney_city.svg",
+      "Cheney_content": "一幅关于绿色科技的本地原创矢量视觉作品。\n数字孪生把物理对象的数据与数字模型连接起来。\n在城市管理中，模型能够帮助观察设备、能源和交通等系统的运行状态。\n可靠的数据采集、持续更新与适当的隐私保护，是建设这类系统的重要基础。\n本文为课程测试用专题样稿。",
+      "Cheney_read_minutes": 4
+    }
+  ]
+}

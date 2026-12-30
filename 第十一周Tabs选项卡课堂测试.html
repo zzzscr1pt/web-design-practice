@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20261109-郭金瑞24001011125 Tabs选项卡课堂测试</title>
+    <style>
+        body, div, ol { margin: 0; padding: 0; }
+        body { background: #fff; color: #333; font: 12px SimSun, "宋体", serif; }
+        .tab { width: 250px; max-width: calc(100% - 32px); margin: 16px; }
+        .title { display: flex; border-bottom: 2px solid #888; }
+        .title span {
+            flex: 1;
+            min-width: 0;
+            box-sizing: border-box;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            background: #e5e5e5;
+            border-right: 2px solid #fff;
+            cursor: pointer;
+        }
+        .title span:last-child { border-right: 0; }
+        .title .active { background: #808080; color: #fff; font-weight: bold; }
+        .title span:focus-visible { outline: 2px solid #d9273b; outline-offset: -2px; }
+        .tc { display: none; padding-top: 8px; }
+        /* 纵向先放 1—5，再放右列 6—10。 */
+        .ranking { list-style: none; display: grid; grid-template-rows: repeat(5, 30px); grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ranking li { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
+        .number { flex: 0 0 16px; height: 16px; line-height: 16px; margin-right: 6px; background: #bfbfbf; color: white; text-align: center; border-radius: 1px; font-family: Arial, sans-serif; font-size: 11px; }
+        .ranking li:nth-child(-n+3) .number { background: #e5263b; }
+        .name { overflow: hidden; text-overflow: ellipsis; }
+    </style>
+</head>
+<body>
+    <div class="tab">
+        <div class="title" role="tablist" aria-label="排行榜时间范围">
+            <span class="active" role="tab" tabindex="0" aria-selected="true" id="tab-day" aria-controls="panel-day">每日</span>
+            <span role="tab" tabindex="0" aria-selected="false" id="tab-week" aria-controls="panel-week">每周</span>
+            <span role="tab" tabindex="0" aria-selected="false" id="tab-month" aria-controls="panel-month">每月</span>
+            <span role="tab" tabindex="0" aria-selected="false" id="tab-all" aria-controls="panel-all">全部</span>
+        </div>
+        <!-- 每个 tc 对应一张参考图，只有当前选中的一个显示。 -->
+        <div class="tc" style="display: block;" role="tabpanel" id="panel-day" aria-labelledby="tab-day">
+            <ol class="ranking">
+                <li><span class="number">1</span><span class="name">最美的时光</span></li>
+                <li><span class="number">2</span><span class="name">咱们结婚吧</span></li>
+                <li><span class="number">3</span><span class="name">渗透</span></li>
+                <li><span class="number">4</span><span class="name">继承者们</span></li>
+                <li><span class="number">5</span><span class="name">烽火佳人</span></li>
+                <li><span class="number">6</span><span class="name">极品女士第2季</span></li>
+                <li><span class="number">7</span><span class="name">爱闪亮</span></li>
+                <li><span class="number">8</span><span class="name">狼烟（2013）</span></li>
+                <li><span class="number">9</span><span class="name">钱多多嫁爱记</span></li>
+                <li><span class="number">10</span><span class="name">苍狼</span></li>
+            </ol>
+        </div>
+        <div class="tc" role="tabpanel" id="panel-week" aria-labelledby="tab-week">
+            <ol class="ranking">
+                <li><span class="number">1</span><span class="name">咱们结婚吧</span></li>
+                <li><span class="number">2</span><span class="name">继承者们</span></li>
+                <li><span class="number">3</span><span class="name">最美的时光</span></li>
+                <li><span class="number">4</span><span class="name">爱闪亮</span></li>
+                <li><span class="number">5</span><span class="name">渗透</span></li>
+                <li><span class="number">6</span><span class="name">狼烟（2013）</span></li>
+                <li><span class="number">7</span><span class="name">三十岁，你好</span></li>
+                <li><span class="number">8</span><span class="name">钱多多嫁爱记</span></li>
+                <li><span class="number">9</span><span class="name">特种兵之火凤凰</span></li>
+                <li><span class="number">10</span><span class="name">极品女士第2季</span></li>
+            </ol>
+        </div>
+        <div class="tc" role="tabpanel" id="panel-month" aria-labelledby="tab-month">
+            <ol class="ranking">
+                <li><span class="number">1</span><span class="name">特种兵之火凤凰</span></li>
+                <li><span class="number">2</span><span class="name">咱们结婚吧</span></li>
+                <li><span class="number">3</span><span class="name">继承者们</span></li>
+                <li><span class="number">4</span><span class="name">金玉满堂</span></li>
+                <li><span class="number">5</span><span class="name">王的女人</span></li>
+                <li><span class="number">6</span><span class="name">爱闪亮</span></li>
+                <li><span class="number">7</span><span class="name">爱情面前谁怕谁</span></li>
+                <li><span class="number">8</span><span class="name">英雄联盟</span></li>
+                <li><span class="number">9</span><span class="name">小爸爸</span></li>
+                <li><span class="number">10</span><span class="name">我们这拨人</span></li>
+            </ol>
+        </div>
+        <div class="tc" role="tabpanel" id="panel-all" aria-labelledby="tab-all">
+            <ol class="ranking">
+                <li><span class="number">1</span><span class="name">永不磨灭的番号</span></li>
+                <li><span class="number">2</span><span class="name">特种兵之火凤凰</span></li>
+                <li><span class="number">3</span><span class="name">新还珠格格</span></li>
+                <li><span class="number">4</span><span class="name">咱们结婚吧</span></li>
+                <li><span class="number">5</span><span class="name">小爸爸</span></li>
+                <li><span class="number">6</span><span class="name">心术</span></li>
+                <li><span class="number">7</span><span class="name">乡村爱情5</span></li>
+                <li><span class="number">8</span><span class="name">天天有喜</span></li>
+                <li><span class="number">9</span><span class="name">一不小心爱上你</span></li>
+                <li><span class="number">10</span><span class="name">夏日甜心</span></li>
+            </ol>
+        </div>
+    </div>
+    <script>
+        var tab = document.querySelector('.tab');
+        var title = tab.getElementsByClassName('title')[0];
+        var spans = title.getElementsByTagName('span');
+        var tc = tab.getElementsByClassName('tc');
+
+        function switchTab() {
+            // 先取消所有标题的选中效果，并隐藏所有内容。
+            for (var j = 0; j < spans.length; j++) {
+                spans[j].classList.remove('active');
+                spans[j].setAttribute('aria-selected', 'false');
+                tc[j].style.display = 'none';
+            }
+            // this 是当前操作的标题；index 是它对应的内容编号。
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+            tc[this.index].style.display = 'block';
+        }
+
+        for (var i = 0; i < spans.length; i++) {
+            spans[i].index = i;
+            spans[i].onmouseover = switchTab;
+            spans[i].onclick = switchTab;
+            spans[i].onkeydown = function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    switchTab.call(this);
+                }
+            };
+        }
+    </script>
+</body>
+</html>

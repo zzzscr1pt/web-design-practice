@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2016 11-9-郭金瑞 tabs</title>
+    <style>
+        div,body{
+            margin:0;
+            padding:0;
+        }
+        .tab{
+            width: 700px;
+            margin:16px;
+        }
+        .title{
+            display:flex;
+
+        }
+
+        .title span{
+            flex:1;
+            width:160px;
+            height: 33px;
+            line-height: 33px;
+            text-align: center;
+            background-color: #6e3030;
+            color:#fff;
+        }
+        .title .active{
+            border-top:rgb(212, 100, 156) 1px solid;
+            border-left:rgb(212, 100, 156) 1px solid;
+            border-right:rgb(212, 100, 156) 1px solid;
+            font-weight: bolder;
+            color:rgb(212, 100, 156);
+            margin-bottom:-1px;
+        }
+        .tc{
+            width:100%;
+            border:rgb(212, 100, 156) 1px solid;
+            height: 300px;
+            line-height: 300px; 
+            text-align: center;
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="tab">
+        <div class="title">
+            <span class="active">国际</span>
+            <span>国内</span>
+            <span>大连</span>
+            <span>热点</span>
+        </div> <!-- 这里关闭 title，横向排列到此结束 -->
+
+        <div class="tc" style="display: block;">1国际新闻</div>
+        <div class="tc">2国内新闻</div>
+        <div class="tc">3大连新闻</div>
+        <div class="tc">4热点新闻</div>
+    </div> <!-- 这里关闭 tab -->
+    <script>
+        var tab=document.querySelector('.tab');
+        var title=tab.getElementsByClassName('title')[0];
+        var spans=title.getElementsByTagName('span');
+        var tc=tab.getElementsByClassName('tc');
+        for(var i=0;i<spans.length;i++){
+            spans[i].index=i;
+            spans[i].onmouseover=function(){
+               for(var j=0;j<spans.length;j++){
+                   spans[j].classList.remove('active');
+                     tc[j].style.display='none';
+               }
+               this.classList.add('active');
+                tc[this.index].style.display='block';
+        }
+    }
+    </script>
+</body>
+</html>

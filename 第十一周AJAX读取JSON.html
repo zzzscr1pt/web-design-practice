@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭金瑞 第十一周 AJAX 读取 JSON</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: "Microsoft YaHei", sans-serif;
+            color: #333;
+            background-color: #f4f7fa;
+        }
+        .box { max-width: 900px; margin: 0 auto; }
+        h1 { font-size: 28px; }
+        h2 { font-size: 20px; }
+        a { color: #116b68; }
+        pre {
+            padding: 16px;
+            overflow: auto;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            line-height: 1.6;
+        }
+        .list { padding: 0; list-style: none; }
+        .list li {
+            margin: 12px 0;
+            padding: 16px;
+            background-color: #fff;
+            border-left: 4px solid #116b68;
+        }
+        .list h3 { margin: 0 0 10px; }
+        .list p { margin: 8px 0; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>郭金瑞 第十一周 AJAX 读取 JSON</h1>
+        <p>学号：24001011125</p>
+        <h2>一、服务器返回的 JSON 数据</h2>
+        <p>使用 XMLHttpRequest 发起异步请求，本地课堂服务使用 /classroom 接口，静态网站读取同站 JSON 文件。</p>
+        <pre id="jsonText"></pre>
+        <h2>二、解析并渲染数据</h2>
+        <p id="message" role="status">正在读取数据……</p>
+        <button type="button" id="reload">重新读取数据</button>
+        <p id="info"></p>
+        <ul class="list" id="list"></ul>
+        <p>在线访问可直接读取。本地调试时先双击文件夹里的“启动JSON服务.cmd”，再通过本地服务访问页面。</p>
+        <p><a href="http://127.0.0.1:3000/第十一周AJAX读取JSON.html">通过本地服务打开本页</a> · <a href="index.html">返回课程首页</a></p>
+    </div>
+
+    <script>
+        var message = document.getElementById("message");
+
+        function renderData(data) {
+            if (!data || !Array.isArray(data.courses)) {
+                throw new Error("JSON 中缺少 courses 数组");
+            }
+        // 2. 显示格式化的 JSON 文本，方便与渲染结果对照。
+        document.getElementById("jsonText").textContent = JSON.stringify(data, null, 4);
+        document.getElementById("info").textContent =
+            data.name + "（" + data.studentId + "）共有 " + data.courses.length + " 项学习内容。";
+
+        // 3. 遍历数组，将每条数据渲染成一个列表项。
+        var list = document.getElementById("list");
+        list.textContent = "";
+        data.courses.forEach(function(course, index) {
+            var li = document.createElement("li");
+            var title = document.createElement("h3");
+            var description = document.createElement("p");
+            var status = document.createElement("p");
+
+            title.textContent = (index + 1) + ". " + course.title;
+            description.textContent = course.description;
+            status.textContent = "第 " + course.week + " 周 · " +
+                (course.completed ? "已完成" : "未完成");
+
+            li.appendChild(title);
+            li.appendChild(description);
+            li.appendChild(status);
+            list.appendChild(li);
+        });
+
+        }
+
+        // AJAX：异步发送 GET 请求，收到 JSON 文本后解析并渲染。
+        function loadData() {
+            message.textContent = "正在读取数据……";
+            var xhr = new XMLHttpRequest();
+            var local = location.protocol === "file:" || (["127.0.0.1","localhost"].includes(location.hostname) && location.port === "3000");
+            xhr.open("GET", local ? "http://127.0.0.1:3000/classroom" : "database/guojinrui.json", true);
+            xhr.timeout = 10000;
+            xhr.onload = function() {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    try {
+                        var result = JSON.parse(xhr.responseText);
+                        renderData(result.classroom || result);
+                        message.textContent = "读取成功，共显示 " + document.getElementById("list").children.length + " 条数据。";
+                    } catch (error) {
+                        message.textContent = "数据格式错误：" + error.message;
+                    }
+                } else {
+                    message.textContent = "读取失败，HTTP 状态码：" + xhr.status;
+                }
+            };
+            xhr.onerror = function() {
+                message.textContent = "读取失败，请检查同站数据文件或本地 JSON 服务。";
+            };
+            xhr.ontimeout = function() {
+                message.textContent = "读取超时，请检查 JSON 服务是否正在运行。";
+            };
+            xhr.send();
+        }
+
+        document.getElementById("reload").onclick = loadData;
+        loadData();
+    </script>
+</body>
+</html>

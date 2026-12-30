@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026-10-12 郭金瑞 animation</title>
+    <style>
+        div,ul{
+            margin: 0;
+            padding: 0;
+        }
+        ul{
+            list-style:none;
+        }
+        a{
+            text-decoration: none;
+        }
+        /* 幻灯片容器 overflow: hidden; 隐藏超出部分，这是实现幻灯片的关键 */
+        .slide{
+            overflow: hidden;
+        }
+        .slide ul{
+            display: flex; /* 使用flex布局 */
+            width: 500%; /* 宽度为5倍，5张图片 */
+            animation: guojinrui 10s infinite; /* 动画名称，持续时间，循环 */
+        }
+        .slide li{
+            width: 20%; /* 每张图片占父元素的20% */
+            position: relative; /* 相对定位，为了让文字描述绝对定位 */
+        }
+        .slide img{
+            width: 100%; /* 让图片宽度为父元素宽度的100% */
+        }
+        .slide p{
+            position: absolute; /* 绝对定位 */
+            bottom: 0; /* 底部对齐 */
+            left: 0; /* 左边对齐 */
+            width: 100%; /* 宽度为父元素宽度的100% */
+            height: 50px; /* 高度为50px */
+            line-height: 50px; /* 行高为50px，垂直居中 */
+            background-color: rgba(0,0,0,0.5); /* 半透明背景 */
+            color: #fff; /* 白色文字 */
+            text-align: center; /* 居中 */
+        }
+        @keyframes guojinrui{
+            10%{
+                /* 在动画的10%处，设置元素的左边距为0 */
+                margin-left: 0;
+           }
+           20%{
+                /* 在动画的20%处，设置元素的左边距为-100% */
+                margin-left: -100%;
+           }
+           30%{
+                /* 在动画的30%处，设置元素的左边距为-100% */
+                margin-left: -100%;
+           }
+           40%{
+                /* 在动画的40%处，设置元素的左边距为-200% */
+                margin-left: -200%;
+           }
+           50%{
+                /* 在动画的50%处，设置元素的左边距为-200% */
+                margin-left: -200%;
+           }
+           60%{
+                /* 在动画的60%处，设置元素的左边距为-300% */
+                margin-left: -300%;
+           }
+           70%{
+                /* 在动画的70%处，设置元素的左边距为-300% */
+                margin-left: -300%;
+           }
+           80%{
+                /* 在动画的80%处，设置元素的左边距为-400% */
+                margin-left: -400%;
+           }
+           90%{
+                /* 在动画的90%处，设置元素的左边距为-400% */
+                margin-left: -400%;
+           }
+           100%{
+                /* 在动画的100%处，设置元素的左边距为0 */
+                margin-left: 0;
+           }
+
+        }
+    </style>
+<!-- 来源：https://musical-genie-f783e6.netlify.app/；按郭金瑞课程目录整理。 -->
+</head>
+<body>
+    <div class="slide">
+        <ul>
+            <li>
+                <a href="#"><img src="网站补充资源/img/1.jpg" alt="Image 1"></a>
+                <p>郭金瑞的文字</p>
+            </li>
+            <li>
+                <a href="#"><img src="网站补充资源/img/2.jpg" alt="Image 1"></a>
+                <p>郭金瑞的文字</p>
+            </li>
+            <li>
+                <a href="#"><img src="网站补充资源/img/3.jpg" alt="Image 1"></a>
+                <p>郭金瑞的文字</p>
+            </li>
+            <li>
+                <a href="#"><img src="网站补充资源/img/4.jpg" alt="Image 1"></a>
+                <p>郭金瑞的文字</p>
+            </li>
+            <li>
+                <a href="#"><img src="网站补充资源/img/5.jpg" alt="Image 1"></a>
+                <p>郭金瑞的文字</p>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第一次课HTML标签</title>
+</head>
+
+<body>
+
+  <!-- 网页头部 -->
+  <header id="top">
+    <h1>前端网页课程</h1>
+
+    <p>课程：HTML、CSS、JavaScript</p>
+
+    <p>
+      <b>内容</b>与<strong>样式</strong>相分离
+    </p>
+
+    <nav>
+      <a href="#top">顶部</a>
+      <a href="#course">课程清单</a>
+      <a href="#block">块级元素</a>
+    </nav>
+  </header>
+
+  <!-- 网页主要内容 -->
+  <main id="main">
+
+    <div>
+      <h2>网站简介</h2>
+
+      <p>
+        <em>提示：</em>
+        只完成基础案例只拿到基础分数。
+        <mark>请勿依赖或抄袭附件</mark>
+      </p>
+
+      <h2 id="course">课程清单</h2>
+
+      <ul>
+        <li>工具环境搭建</li>
+        <li>HTML内容</li>
+        <li>CSS样式与布局</li>
+        <li>JavaScript行为</li>
+      </ul>
+
+      <p>
+        A.
+        <a href="#">空链接</a>
+
+        <br>
+
+        B.
+        <a href="https://www.baidu.com">百度</a>
+      </p>
+
+      <h3 id="block">块级元素：独占一行</h3>
+
+      <h4>h1-h6标签</h4>
+    </div>
+
+    <!-- 行内元素、图片、输入框和颜色 -->
+    <section id="ele">
+      <h5>行内元素</h5>
+
+      <span>span标签</span>
+      <strong>strong标签</strong>
+      <em>em标签</em>
+      <a href="#">a标签</a>
+
+      <h6>块级行内元素</h6>
+
+      <img src="./img/1.jpg">
+
+      <h6>空元素</h6>
+
+      <img src="./img/2.jpg">
+
+      <input type="text" placeholder="请输入内容">
+
+      <h6>颜色三种写法</h6>
+
+      <div style="background-color: cyan;">
+        颜色英文名称
+      </div>
+
+      <div style="background-color: rgb(0, 0, 255);">
+        rgb()：0～255
+      </div>
+
+      <div style="background-color: #ff0000;">
+        16进制：RR GG BB
+      </div>
+    </section>
+
+    <!-- 表格 -->
+    <section id="form">
+      <h4>表格</h4>
+
+      <table>
+        <tr>
+          <th>姓名</th>
+          <th>性别</th>
+          <th>年龄</th>
+        </tr>
+
+        <tr>
+          <td>张三</td>
+          <td>男</td>
+          <td>18</td>
+        </tr>
+
+        <tr>
+          <td>李四</td>
+          <td>女</td>
+          <td>19</td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- 网页底部 -->
+  <footer>
+    <a href="#top">返回顶部</a>
+  </footer>
+
+</body>
+
+</html>
